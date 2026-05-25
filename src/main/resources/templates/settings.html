@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceniflex | Theater Settings</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-sidebar: #1e293b;
+            --bg-card: #1e293b;
+            --border-color: #334155;
+            --accent-primary: #4f46e5;
+            --accent-primary-hover: #4338ca;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success-color: #10b981;
+            --sidebar-width: 260px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 30px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background-color: var(--accent-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon i {
+            font-size: 18px;
+            color: #fff;
+        }
+
+        .brand-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-grow: 1;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover a, .menu-item.active a {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .menu-item.active a {
+            background-color: var(--accent-primary);
+            border-left: 4px solid #fff;
+            padding-left: 12px;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-user {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 2px solid var(--accent-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .user-info {
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .logout-btn {
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: color 0.2s;
+        }
+
+        .logout-btn:hover {
+            color: #fca5a5;
+            background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Main Content Panel */
+        .main-panel {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        /* Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Alert Banners */
+        .alert {
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .alert-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .form-control:disabled {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 11px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-primary-hover);
+        }
+
+        /* Responsive menu logic for small screens */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .main-panel {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-clapperboard"></i>
+            </div>
+            <div class="brand-text">CENIFLEX</div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="menu-item">
+                <a th:href="@{/dashboard}"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+            </li>
+            <li class="menu-item">
+                <a th:href="@{/theaters}"><i class="fa-solid fa-tv"></i><span>Manage Theaters</span></a>
+            </li>
+            <li class="menu-item">
+                <a th:href="@{/shows}"><i class="fa-solid fa-film"></i><span>Manage Shows</span></a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fa-solid fa-desktop"></i><span>Screens</span></a>
+            </li>
+            <li class="menu-item">
+                <a href="#"><i class="fa-solid fa-ticket"></i><span>Bookings</span></a>
+            </li>
+            <li class="menu-item active">
+                <a th:href="@{/settings}"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            </li>
+        </ul>
+
+        <div class="sidebar-user">
+            <div class="user-avatar" th:text="${#strings.substring(theaterName,0,1)}">C</div>
+            <div class="user-info">
+                <div class="user-name" th:text="${theaterName}">Ceniflex Partner</div>
+                <div class="user-role" th:text="${theaterEmail}">admin@ceniflex.com</div>
+            </div>
+            <form th:action="@{/logout}" method="post" id="logoutForm" style="display:inline;">
+                <button type="submit" class="logout-btn" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="main-panel">
+        
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1 class="welcome-title">Theater Settings</h1>
+                <p class="welcome-subtitle">Configure your profile, coordinates, pincode, and seats.</p>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div th:if="${success}" class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i>
+            <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-danger">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span th:text="${error}"></span>
+        </div>
+
+        <!-- Profile Settings Card -->
+        <div class="section-card">
+            <h2 class="section-title">
+                <i class="fa-solid fa-hotel"></i>
+                <span>Theater Profile Info</span>
+            </h2>
+
+            <form th:action="@{/settings/update}" method="post">
+                <div class="form-group">
+                    <label class="form-label">Theater Code / ID</label>
+                    <input type="text" class="form-control" th:value="${theater.id}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Account Email (Username)</label>
+                    <input type="email" class="form-control" th:value="${theater.email}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="name" class="form-label">Theater Name</label>
+                    <input type="text" id="name" name="name" class="form-control" th:value="${theater.name}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location" class="form-label">Location / City</label>
+                    <input type="text" id="location" name="location" class="form-control" th:value="${theater.location}" placeholder="e.g. East Valley" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pincode" class="form-label">Pincode</label>
+                    <input type="text" id="pincode" name="pincode" class="form-control" th:value="${theater.pincode}" placeholder="e.g. 560001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactNumber" class="form-label">Contact Number</label>
+                    <input type="text" id="contactNumber" name="contactNumber" class="form-control" th:value="${theater.contactNumber}" placeholder="e.g. +1-555-0100" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="numberOfSeats" class="form-label">Total Seating Capacity</label>
+                    <input type="number" id="numberOfSeats" name="numberOfSeats" class="form-control" th:value="${theater.numberOfSeats}" placeholder="e.g. 120" min="1" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-save"></i> Save Profile Details
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
